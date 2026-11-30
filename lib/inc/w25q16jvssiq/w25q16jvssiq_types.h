@@ -2,7 +2,17 @@
 * File: w25q16jvssiq_types.h
 * Created On: 2026-11-24 at 13:05
 * Author: Andrea Rantin
-* @brief: //TODO
+* @brief: This file contains definition and types used by the flash library. It contains the following definitions:
+*   - W25Q16JVSSIQ_Status Status code returned by all the flash library functions
+*   - W25Q16JVSSIQ_SpiStatus Status code returned by all the flash library SPI operations
+*   - W25Q16JVSSIQ_DeviceIdentification Structure containing the flash device identification(Jedec,Memory Type,Capacity)
+*   - W25Q16JVSSIQ_UniqueId Structure wrapper around 8 bytes buffer for the flash UID
+*   - ChipSelect_Fun Pointer to a function that handles the SPI CS
+*   - SpiTransmit_Fun Pointer to a function that handles the SPI Transmit
+*   - SpiReceive_Fun Pointer to a function that handles the SPI Receive
+*   - DelayFun Pointer to a function that handles the Delay of code execution
+*   - GetTickFun Pointer to a function that returns the current system tick
+*   - W25Q16JVSSIQ_SpiConfig_Struct Structure that contains all before mentioned SPI function pointers(Aswell as Delay and GetTick functions)
 */
 
 #ifndef W25Q16JVSSIQ_TYPES_H
@@ -32,6 +42,14 @@ typedef enum {
     W25Q16JVSSIQ_ERROR_NULL_READ_VALUE,
     W25Q16JVSSIQ_ERROR_READ_REGISTER8,
     W25Q16JVSSIQ_ERROR_STATUS_REG1_TIMEOUT,
+    W25Q16JVSSIQ_ERROR_NULL_READ_DATA,
+    W25Q16JVSSIQ_ERROR_READ_DATA,
+    W25Q16JVSSIQ_ERROR_SPI_PTRS_NOT_INITIALIZED,
+    W25Q16JVSSIQ_ERROR_ADDR_OUT_OF_BOUNDS,
+    W25Q16JVSSIQ_ERROR_NULL_WRITE_DATA,
+    W25Q16JVSSIQ_ERROR_INVALID_WRITE_LEN,
+    W25Q16JVSSIQ_ERROR_WOULD_OVERWRITE,
+    W25Q16JVSSIQ_ERROR_PAGE_WRITE,
 }W25Q16JVSSIQ_Status;
 
 /**
